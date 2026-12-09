@@ -64,6 +64,9 @@ def main():
             file=sys.stderr,
         )
         sys.exit(1)
+    # The grader reads /output as another user, so the file must be
+    # world-readable whatever the sandbox umask is (mode 0644).
+    os.chmod(path, 0o644)
     print("wrote %s (%d chars)" % (path, len(ENTRY)))
 
 
